@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhythm Reveal - Discover Your Sound</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@300;400;600;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="grain-overlay"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-rhythm">RHYTHM</span>
+                    <span class="logo-reveal">REVEAL</span>
+                </h1>
+                <nav class="nav">
+                    <button class="nav-btn active" data-view="discover">Discover</button>
+                    <button class="nav-btn" data-view="library">Library</button>
+                    <button class="nav-btn" data-view="random">Random</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-visual">
+                    <div class="wave-container">
+                        <svg class="wave" viewBox="0 0 1200 200" preserveAspectRatio="none">
+                            <path class="wave-path" d="M0,100 Q300,20 600,100 T1200,100 L1200,200 L0,200 Z"></path>
+                        </svg>
+                    </div>
+                    <div class="circle-pulse"></div>
+                </div>
+                <div class="hero-content">
+                    <h2 class="hero-title">Feel the Beat</h2>
+                    <p class="hero-subtitle">Explore curated tracks that match your rhythm</p>
+                </div>
+            </section>
+
+            <!-- Filter Section -->
+            <section class="filter-section">
+                <div class="filter-container">
+                    <label class="filter-label">Filter by Genre</label>
+                    <select id="genreFilter" class="genre-select">
+                        <option value="all">All Genres</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Tracks Grid -->
+            <section class="tracks-section">
+                <div id="tracksGrid" class="tracks-grid">
+                    <!-- Tracks will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Track Detail Modal -->
+            <div id="trackModal" class="modal">
+                <div class="modal-backdrop"></div>
+                <div class="modal-content">
+                    <button class="modal-close">&times;</button>
+                    <div class="modal-body">
+                        <div class="track-detail">
+                            <div class="track-cover-large">
+                                <img id="modalCover" src="" alt="Album Cover">
+                                <div class="play-overlay">
+                                    <button class="play-btn-large">
+                                        <svg width="60" height="60" viewBox="0 0 60 60">
+                                            <polygon points="20,15 20,45 45,30" fill="currentColor"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="track-info-large">
+                                <h3 id="modalTitle" class="track-title-large"></h3>
+                                <p id="modalArtist" class="track-artist-large"></p>
+                                <div class="track-meta">
+                                    <div class="meta-item">
+                                        <span class="meta-label">Genre</span>
+                                        <span id="modalGenre" class="meta-value"></span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="meta-label">BPM</span>
+                                        <span id="modalBPM" class="meta-value"></span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="meta-label">Duration</span>
+                                        <span id="modalDuration" class="meta-value"></span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="meta-label">Year</span>
+                                        <span id="modalYear" class="meta-value"></span>
+                                    </div>
+                                </div>
+                                <div class="waveform-viz">
+                                    <div class="waveform-bar" style="--delay: 0"></div>
+                                    <div class="waveform-bar" style="--delay: 1"></div>
+                                    <div class="waveform-bar" style="--delay: 2"></div>
+                                    <div class="waveform-bar" style="--delay: 3"></div>
+                                    <div class="waveform-bar" style="--delay: 4"></div>
+                                    <div class="waveform-bar" style="--delay: 5"></div>
+                                    <div class="waveform-bar" style="--delay: 6"></div>
+                                    <div class="waveform-bar" style="--delay: 7"></div>
+                                    <div class="waveform-bar" style="--delay: 8"></div>
+                                    <div class="waveform-bar" style="--delay: 9"></div>
+                                    <div class="waveform-bar" style="--delay: 10"></div>
+                                    <div class="waveform-bar" style="--delay: 11"></div>
+                                    <div class="waveform-bar" style="--delay: 12"></div>
+                                    <div class="waveform-bar" style="--delay: 13"></div>
+                                    <div class="waveform-bar" style="--delay: 14"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Rhythm Reveal. Made with passion for music.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
